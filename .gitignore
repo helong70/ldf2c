@@ -1,0 +1,8 @@
+/.venv/
+/.vscode/
+/dist/
+/build/
+/ldf2c.spec
+/*.ldf
+/*.c
+/*.h
