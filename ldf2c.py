@@ -161,6 +161,11 @@ def generate_h(frames, out_path, ldf_path):
                 width = signal_widths.get(sig['name'].strip().lower(), 8)
                 f.write(f'    {get_type(width)} {sig["name"]}; // bit offset: {sig["bit_offset"]}, width: {width}\n')
             f.write(f'}} {frame["name"]}_t;\n\n')
+        # 声明 pack/unpack 原型
+        for frame in frames:
+            f.write(f'void unpack_{frame["name"]}({frame["name"]}_t* frame, const uint8_t* data);\n')
+            f.write(f'void pack_{frame["name"]}(const {frame["name"]}_t* frame, uint8_t* data);\n')
+        f.write('\n')
         f.write('#endif // LDF_FRAMES_H\n')
 
 # 生成 .c 文件
@@ -171,7 +176,9 @@ def generate_c(frames, out_path, ldf_path):
     signal_widths = parser.get_signal_widths()
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write('// Auto-generated from LDF\n')
-        f.write('#include "ldf_frames.h"\n')
+        # include the header that matches the output basename
+        header_name = os.path.splitext(os.path.basename(out_path))[0] + '.h'
+        f.write(f'#include "{header_name}"\n')
         f.write('#include <string.h>\n')
         f.write('#include <stdint.h>\n\n')
         # 写入 helper 函数（基于用户提供的 pack/unpack helper，但使用 stdint 类型）
