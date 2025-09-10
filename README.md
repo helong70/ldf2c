@@ -13,7 +13,7 @@
 
 ```powershell
 # 使用 Python 源脚本
-python ldf2c.py "SDB325100_KO11_OGM_OGM_LIN1_250720 -11.ldf" -o myframes
+python ldf2c.py "xxx.ldf" -o myframes
 ```
 
 生成文件为 `myframes.h` 和 `myframes.c`（路径由 `-o` 决定）。
@@ -22,7 +22,7 @@ python ldf2c.py "SDB325100_KO11_OGM_OGM_LIN1_250720 -11.ldf" -o myframes
 
 ```powershell
 # 在 dist 目录或用相对/绝对路径调用
-.\dist\ldf2c.exe "SDB325100_KO11_OGM_OGM_LIN1_250720 -11.ldf" -o myframes
+.\dist\ldf2c.exe "xxx.ldf" -o myframes
 # 或当前目录为 dist 时：
 .\ldf2c.exe -h
 ```
