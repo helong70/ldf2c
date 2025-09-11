@@ -204,6 +204,7 @@ def generate_c(frames, out_path, ldf_path):
         for frame in frames:
             # 解包函数
             f.write(f'void unpack_{frame["name"]}({frame["name"]}_t* frame, const uint8_t* data) {{\n')
+            f.write('    if (!frame || !data) return;\n')
             for sig in frame['signals']:
                 name = sig['name']
                 bitoff = int(sig['bit_offset'])
@@ -232,6 +233,7 @@ def generate_c(frames, out_path, ldf_path):
             f.write('}\n\n')
             # 封包函数
             f.write(f'void pack_{frame["name"]}(const {frame["name"]}_t* frame, uint8_t* data) {{\n')
+            f.write('    if (!frame || !data) return;\n')
             f.write('    memset(data, 0, %d);\n' % frame['dlc'])
             for sig in frame['signals']:
                 name = sig['name']
